@@ -1,6 +1,8 @@
 import pytest
 import calc
 
+BUG = pytest.mark.xfail(strict=True, reason="calc.py bug: lab >40 (up to 50) accepted, spec 0-40")
+
 
 # =========================
 # letter_grade() tests
@@ -114,7 +116,7 @@ def test_total_score_invalid_attendance(att):
         calc.total_score(att, 20, 5, 5, 20)
 
 
-@pytest.mark.parametrize("lab", [-0.01, 40.01, 50])
+@pytest.mark.parametrize("lab", [-0.01, pytest.param(40.01, marks=BUG), pytest.param(50, marks=BUG)])
 def test_total_score_invalid_lab(lab):
     with pytest.raises(ValueError):
         calc.total_score(5, lab, 5, 5, 20)
@@ -136,3 +138,120 @@ def test_total_score_invalid_quiz2(quiz2):
 def test_total_score_invalid_exam(exam):
     with pytest.raises(ValueError):
         calc.total_score(5, 20, 5, 5, exam)
+
+
+# ===== Coverage feedback iteration (ChatGPT-ийн 2-р хариу) =====
+# Тэмдэглэл: lab=41 тохиолдол calc.py-ийн алдааг барьдаг тул BUG (xfail strict) болгов.
+
+# =========================
+# letter_grade() - exact boundaries
+# =========================
+
+@pytest.mark.parametrize("score, expected", [
+    (0, "F"),
+    (100, "A"),
+])
+def test_letter_grade_exact_limits(score, expected):
+    assert calc.letter_grade(score) == expected
+
+
+@pytest.mark.parametrize("score", [-1, 101])
+def test_letter_grade_one_outside_limits(score):
+    with pytest.raises(ValueError):
+        calc.letter_grade(score)
+
+
+# =========================
+# gpa() - exact boundaries
+# =========================
+
+def test_gpa_exact_minimum():
+    assert calc.gpa([0]) == 0
+
+
+def test_gpa_exact_maximum():
+    assert calc.gpa([100]) == 4
+
+
+@pytest.mark.parametrize("score", [-1, 101])
+def test_gpa_one_outside_limits(score):
+    with pytest.raises(ValueError):
+        calc.gpa([score])
+
+
+# =========================
+# scholarship() - exact boundaries
+# =========================
+
+@pytest.mark.parametrize("gpa_val, credits, expected", [
+    (0, 0, 0),
+    (4, 15, 100),
+    (3.8, 15, 100),
+    (3.8, 14, 70),
+    (3.4, 12, 70),
+    (3.4, 11, 50),
+    (3.0, 0, 50),
+])
+def test_scholarship_exact_limits(gpa_val, credits, expected):
+    assert calc.scholarship(gpa_val, credits, False) == expected
+
+
+@pytest.mark.parametrize("gpa_val, credits", [
+    (-1, 0),
+    (5, 0),
+    (4, -1),
+])
+def test_scholarship_one_outside_limits(gpa_val, credits):
+    with pytest.raises(ValueError):
+        calc.scholarship(gpa_val, credits, False)
+
+
+# =========================
+# total_score() - exact boundaries
+# =========================
+
+@pytest.mark.parametrize("args", [
+    (0, 0, 0, 0, 0),
+    (10, 0, 0, 0, 0),
+    (0, 40, 0, 0, 0),
+    (0, 0, 10, 0, 0),
+    (0, 0, 0, 10, 0),
+    (0, 0, 0, 0, 30),
+    (10, 40, 10, 10, 30),
+])
+def test_total_score_exact_limits(args):
+    result = calc.total_score(*args)
+    assert 0 <= result <= 100
+
+
+@pytest.mark.parametrize("args", [
+    (-1, 0, 0, 0, 0),
+    (11, 0, 0, 0, 0),
+    (0, -1, 0, 0, 0),
+    pytest.param((0, 41, 0, 0, 0), marks=BUG),
+    (0, 0, -1, 0, 0),
+    (0, 0, 11, 0, 0),
+    (0, 0, 0, -1, 0),
+    (0, 0, 0, 11, 0),
+    (0, 0, 0, 0, -1),
+    (0, 0, 0, 0, 31),
+])
+def test_total_score_one_outside_limits(args):
+    with pytest.raises(ValueError):
+        calc.total_score(*args)
+
+
+# =========================
+# total_score() - result range
+# =========================
+
+@pytest.mark.parametrize("args", [
+    (0, 0, 0, 0, 0),
+    (10, 40, 10, 10, 30),
+    (5, 20, 5, 5, 15),
+    (10, 40, 0, 0, 0),
+    (0, 0, 0, 0, 30),
+])
+def test_total_score_always_between_0_and_100(args):
+    result = calc.total_score(*args)
+    assert 0 <= result <= 100
