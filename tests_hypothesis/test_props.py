@@ -87,10 +87,10 @@ def test_p6_total_is_sum_and_in_range(d):
     assert 0 <= t <= 100
 
 
-# P7 [error contract] талбар бүрийг өргөн мужаар (-1000..1000) шалгана:
+# P7 [error contract] талбар бүрийг өргөн муж (-1000..1000) + хязгаарын орчим (-20..60)-аар шалгана:
 #   специйн хязгаарт бол хүлээн авна (0-100), гадуур бол ValueError
 @settings(max_examples=500)
-@given(st.sampled_from(FIELDS), st.integers(-1000, 1000), valid_total)
+@given(st.sampled_from(FIELDS), st.one_of(st.integers(-1000, 1000), st.integers(-20, 60)), valid_total)
 def test_p7_total_score_field_contract(field, value, base):
     args = dict(base)
     args[field] = value

@@ -14,6 +14,45 @@ tests_hypothesis/test_props.py::test_p4_gpa_range_and_order_independent PASSED [
 tests_hypothesis/test_props.py::test_p5a_violation_always_zero PASSED    [ 62%]
 tests_hypothesis/test_props.py::test_p5b_scholarship_monotonic_in_gpa PASSED [ 75%]
 tests_hypothesis/test_props.py::test_p6_total_is_sum_and_in_range PASSED [ 87%]
-tests_hypothesis/test_props.py::test_p7_total_score_field_contract PASSED [100%]
+tests_hypothesis/test_props.py::test_p7_total_score_field_contract FAILED [100%]
 
-============================== 8 passed in 0.44s ===============================
+=================================== FAILURES ===================================
+______________________ test_p7_total_score_field_contract ______________________
+
+    @settings(max_examples=500)
+>   @given(st.sampled_from(FIELDS), st.one_of(st.integers(-1000, 1000), st.integers(-20, 60)), valid_total)
+                   ^^^
+
+tests_hypothesis/test_props.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+field = 'lab', value = 41
+base = {'att': 0, 'exam': 0, 'lab': 0, 'quiz1': 0, ...}
+
+    @settings(max_examples=500)
+    @given(st.sampled_from(FIELDS), st.one_of(st.integers(-1000, 1000), st.integers(-20, 60)), valid_total)
+    def test_p7_total_score_field_contract(field, value, base):
+        args = dict(base)
+        args[field] = value
+        lo, hi = SPEC[field]
+        if lo <= value <= hi:
+            assert 0 <= calc.total_score(**args) <= 100
+        else:
+>           with pytest.raises(ValueError):
+E           Failed: DID NOT RAISE <class 'ValueError'>
+E           Failing test case: test_p7_total_score_field_contract(
+E               field='lab',
+E               value=41,
+E               base={'att': 0,
+E                   'lab': 0,
+E                   'quiz1': 0,
+E                   'quiz2': 0,
+E                   'exam': 0},  # or any other generated value
+E           )
+
+tests_hypothesis/test_props.py:101: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-15--7e2ffc80.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_props.py::test_p7_total_score_field_contract - F...
+========================= 1 failed, 7 passed in 0.95s ==========================
