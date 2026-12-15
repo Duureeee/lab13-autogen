@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /root/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collected 46 items
+
+tests_ai1/test_ai1.py ......................................FF......     [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_total_score_invalid_lab[40.01] ______________________
+
+lab = 40.01
+
+    @pytest.mark.parametrize("lab", [-0.01, 40.01, 50])
+    def test_total_score_invalid_lab(lab):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_ai1.py:119: Failed
+_______________________ test_total_score_invalid_lab[50] _______________________
+
+lab = 50
+
+    @pytest.mark.parametrize("lab", [-0.01, 40.01, 50])
+    def test_total_score_invalid_lab(lab):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_ai1.py:119: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai1-before.json
+=========================== short test summary info ============================
+FAILED tests_ai1/test_ai1.py::test_total_score_invalid_lab[40.01] - Failed: D...
+FAILED tests_ai1/test_ai1.py::test_total_score_invalid_lab[50] - Failed: DID ...
+========================= 2 failed, 44 passed in 0.15s =========================
