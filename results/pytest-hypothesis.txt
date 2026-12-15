@@ -5,24 +5,27 @@ hypothesis profile 'default'
 rootdir: /root/lab13-autogen
 configfile: pyproject.toml
 plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
-collecting ... collected 8 items
+collecting ... collected 11 items
 
-tests_hypothesis/test_props.py::test_p1_letter_grade_matches_spec PASSED [ 12%]
-tests_hypothesis/test_props.py::test_p2_letter_grade_monotonic PASSED    [ 25%]
-tests_hypothesis/test_props.py::test_p3_letter_grade_out_of_range_raises PASSED [ 37%]
-tests_hypothesis/test_props.py::test_p4_gpa_range_and_order_independent PASSED [ 50%]
-tests_hypothesis/test_props.py::test_p5a_violation_always_zero PASSED    [ 62%]
-tests_hypothesis/test_props.py::test_p5b_scholarship_monotonic_in_gpa PASSED [ 75%]
-tests_hypothesis/test_props.py::test_p6_total_is_sum_and_in_range PASSED [ 87%]
-tests_hypothesis/test_props.py::test_p7_total_score_field_contract XFAIL [100%]
+tests_hypothesis/test_props.py::test_p1_letter_grade_matches_spec PASSED [  9%]
+tests_hypothesis/test_props.py::test_p2_letter_grade_monotonic PASSED    [ 18%]
+tests_hypothesis/test_props.py::test_p3_letter_grade_out_of_range_raises PASSED [ 27%]
+tests_hypothesis/test_props.py::test_p4_gpa_range_and_order_independent PASSED [ 36%]
+tests_hypothesis/test_props.py::test_p5a_violation_always_zero PASSED    [ 45%]
+tests_hypothesis/test_props.py::test_p5b_scholarship_monotonic_in_gpa PASSED [ 54%]
+tests_hypothesis/test_props.py::test_p6_total_is_sum_and_in_range PASSED [ 63%]
+tests_hypothesis/test_props.py::test_p7_total_score_field_contract XFAIL [ 72%]
+tests_hypothesis/test_props.py::test_p8_gpa_empty_raises PASSED          [ 81%]
+tests_hypothesis/test_props.py::test_p9_scholarship_invalid_raises PASSED [ 90%]
+tests_hypothesis/test_props.py::test_p10_total_score_negative_field_raises PASSED [100%]
 
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.12.3-final-0 ________________
 
 Name      Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------
-calc.py      39      6     30      6    83%   41, 47, 61, 63, 65, 67
+calc.py      39      0     30      0   100%
 -----------------------------------------------------
-TOTAL        39      6     30      6    83%
+TOTAL        39      0     30      0   100%
 Coverage JSON written to file results/cov-hypothesis.json
-========================= 7 passed, 1 xfailed in 0.56s =========================
+======================== 10 passed, 1 xfailed in 0.73s =========================

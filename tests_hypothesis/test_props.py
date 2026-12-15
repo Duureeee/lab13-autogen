@@ -102,3 +102,33 @@ def test_p7_total_score_field_contract(field, value, base):
     else:
         with pytest.raises(ValueError):
             calc.total_score(**args)
+
+
+# P8 [error contract] хоосон жагсаалтад gpa ValueError
+def test_p8_gpa_empty_raises():
+    with pytest.raises(ValueError):
+        calc.gpa([])
+
+
+# P9 [error contract] scholarship: gpa 0-4-ээс гадуур эсвэл credits<0 бол ValueError
+@given(
+    st.one_of(
+        st.tuples(st.floats(min_value=-1e6, max_value=-1e-6), credits),
+        st.tuples(st.floats(min_value=4.000001, max_value=1e6), credits),
+        st.tuples(gpas, st.integers(min_value=-1000, max_value=-1)),
+    ),
+    st.booleans(),
+)
+def test_p9_scholarship_invalid_raises(gc, violation):
+    g, c = gc
+    with pytest.raises(ValueError):
+        calc.scholarship(g, c, violation)
+
+
+# P10 [error contract] total_score: аль ч талбар сөрөг бол ValueError (доод хязгаар)
+@given(st.sampled_from(FIELDS), st.integers(-1000, -1), valid_total)
+def test_p10_total_score_negative_field_raises(field, value, base):
+    args = dict(base)
+    args[field] = value
+    with pytest.raises(ValueError):
+        calc.total_score(**args)
