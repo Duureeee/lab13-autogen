@@ -1,6 +1,6 @@
 """Лаб 13 — Хэсэг B: Hypothesis property-based тестүүд (calc.py)."""
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import example, given, settings, strategies as st
 
 import calc
 
@@ -89,6 +89,8 @@ def test_p6_total_is_sum_and_in_range(d):
 
 # P7 [error contract] талбар бүрийг өргөн муж (-1000..1000) + хязгаарын орчим (-20..60)-аар шалгана:
 #   специйн хязгаарт бол хүлээн авна (0-100), гадуур бол ValueError
+@pytest.mark.xfail(strict=True, reason="BUG: total_score lab 41-50-ыг хүлээн авдаг (спец 0-40)")
+@example(field="lab", value=41, base={"att": 0, "lab": 0, "quiz1": 0, "quiz2": 0, "exam": 0})
 @settings(max_examples=500)
 @given(st.sampled_from(FIELDS), st.one_of(st.integers(-1000, 1000), st.integers(-20, 60)), valid_total)
 def test_p7_total_score_field_contract(field, value, base):
